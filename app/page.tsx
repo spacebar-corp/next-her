@@ -10,10 +10,10 @@ export default function HomePage() {
             My Next Chapter
           </div>
           <a
-            href="#apply"
+            href="/app"
             className="text-[13px] font-semibold bg-[var(--color-fg)] text-black px-3.5 py-2 rounded-full"
           >
-            신청하기
+            앱 체험
           </a>
         </div>
       </header>
@@ -33,6 +33,7 @@ export default function HomePage() {
       <footer className="border-t border-[var(--color-border)] pt-8 pb-11 text-[var(--color-fg-dim)] text-[13px] text-center">
         <div className="wrap">
           <div className="flex justify-center gap-[18px] mb-3.5">
+            <a href="/app">앱 체험</a>
             <a href="#apply">신청</a>
             <a href="#how">기능</a>
             <a href="mailto:hello@mynextchapter.ai">문의</a>
@@ -44,8 +45,8 @@ export default function HomePage() {
       {/* sticky mobile cta */}
       <div className="fixed inset-x-0 bottom-0 z-[60] px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] backdrop-blur-[12px] bg-gradient-to-t from-[rgba(11,11,15,0.92)] via-[rgba(11,11,15,0.92)] to-transparent hidden max-[560px]:block">
         <div className="wrap">
-          <a href="#apply" className="btn btn-primary w-full">
-            무료 AI 창업 진단 받기 →
+          <a href="/app" className="btn btn-primary w-full">
+            AI 코치 무료 체험 →
           </a>
         </div>
       </div>
@@ -77,8 +78,8 @@ function Hero() {
         </p>
 
         <div className="flex flex-col gap-2.5 mb-[22px]">
-          <a href="#apply" className="btn btn-primary">
-            무료 AI 창업 진단 받기 →
+          <a href="/app" className="btn btn-primary">
+            AI 코치 무료 체험 →
           </a>
           <a href="#how" className="btn btn-ghost">
             어떻게 진행되나요?
@@ -493,8 +494,8 @@ function Pricing() {
             <li>휴먼 코치 1:1 30분 세션 × 2회</li>
             <li>6주 완주 시 다음 코호트 50% 할인</li>
           </ul>
-          <a href="#apply" className="btn btn-primary w-full">
-            무료 진단 후 결정하기 →
+          <a href="/app" className="btn btn-primary w-full">
+            AI 코치 체험부터 시작하기 →
           </a>
         </div>
       </div>

@@ -4,7 +4,13 @@ import { useState } from "react";
 
 type Status = "idle" | "submitting" | "ok" | "error";
 
-export function ApplyForm() {
+export function ApplyForm({
+  defaultName,
+  defaultExperience,
+}: {
+  defaultName?: string;
+  defaultExperience?: string;
+} = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [errMsg, setErrMsg] = useState<string>("");
 
@@ -47,7 +53,13 @@ export function ApplyForm() {
       onSubmit={onSubmit}
       className="bg-[var(--color-bg-soft)] border border-[var(--color-border)] rounded-[18px] p-5"
     >
-      <Field id="name" label="이름 (한글)" required placeholder="예: 김민주" />
+      <Field
+        id="name"
+        label="이름 (한글)"
+        required
+        placeholder="예: 김민주"
+        defaultValue={defaultName}
+      />
       <Field
         id="email"
         type="email"
@@ -81,6 +93,7 @@ export function ApplyForm() {
           id="experience"
           name="experience"
           rows={3}
+          defaultValue={defaultExperience}
           placeholder="예: 한국에서 교사였고, 미국에서 두 아이 키우는 중. 주변 엄마들 입시 상담을 자주 함."
           className="bg-[var(--color-bg-deep)] border border-[var(--color-border)] rounded-xl text-[var(--color-fg)] px-3.5 py-3.5 text-[15px] outline-none focus:border-[var(--color-accent)] focus:bg-[#11111a] transition resize-y"
         />
@@ -120,12 +133,14 @@ function Field({
   type = "text",
   placeholder,
   required,
+  defaultValue,
 }: {
   id: string;
   label: React.ReactNode;
   type?: string;
   placeholder?: string;
   required?: boolean;
+  defaultValue?: string;
 }) {
   return (
     <div className="flex flex-col gap-1.5 mb-3.5">
@@ -139,6 +154,7 @@ function Field({
         id={id}
         name={id}
         type={type}
+        defaultValue={defaultValue}
         placeholder={placeholder}
         required={required}
         className="bg-[var(--color-bg-deep)] border border-[var(--color-border)] rounded-xl text-[var(--color-fg)] px-3.5 py-3.5 text-[15px] outline-none focus:border-[var(--color-accent)] focus:bg-[#11111a] transition"
