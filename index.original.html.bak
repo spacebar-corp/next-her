@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0b0f" />
+<title>My Next Chapter AI — AI와 함께 나의 다음 일을 시작한다</title>
+<meta name="description" content="미국에 사는 한인 엄마를 위한 6주 AI 창업 실행 프로그램. 매일 15분, 내 경험을 작은 비즈니스로 바꿉니다." />
+<meta property="og:title" content="My Next Chapter AI" />
+<meta property="og:description" content="AI와 함께 나의 다음 일을 시작한다 — 6주 실행 프로그램" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+  :root{
+    --bg:#0b0b0f;
+    --bg-soft:#13131a;
+    --bg-card:#181821;
+    --border:#26262f;
+    --fg:#f5f5f7;
+    --fg-mute:#a2a2ad;
+    --fg-dim:#71717a;
+    --accent:#ff7a59;
+    --accent-soft:#ffd9cd;
+    --accent-2:#ffd166;
+    --ok:#7be8a3;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --r-lg:18px;
+    --r-md:12px;
+    --r-sm:8px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', sans-serif;
+    font-feature-settings:'ss06';
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  /* container — mobile-first */
+  .wrap{max-width:560px;margin:0 auto;padding:0 20px}
+  @media (min-width:720px){
+    .wrap{max-width:680px;padding:0 28px}
+  }
+
+  /* nav */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(14px);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);
+    background:rgba(11,11,15,.72);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:54px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em}
+  .brand .dot{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+  .cta-sm{
+    font-size:13px;font-weight:600;
+    background:var(--fg);color:#000;
+    padding:8px 14px;border-radius:999px;
+  }
+
+  /* hero */
+  .hero{
+    padding:36px 0 28px;
+    position:relative;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:600;letter-spacing:.02em;
+    color:var(--accent-soft);
+    background:rgba(255,122,89,.12);
+    padding:6px 12px;border-radius:999px;
+    border:1px solid rgba(255,122,89,.25);
+  }
+  .hero h1{
+    font-size:32px;line-height:1.18;letter-spacing:-.02em;
+    margin:18px 0 14px;font-weight:800;
+  }
+  .hero h1 span{
+    background:linear-gradient(135deg,var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{
+    font-size:16px;color:var(--fg-mute);margin:0 0 22px;
+  }
+  .hero-cta{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:52px;padding:0 22px;border-radius:14px;
+    font-size:16px;font-weight:700;letter-spacing:-.01em;
+    transition:transform .12s ease, background .12s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--fg);color:#0b0b0f}
+  .btn-primary:hover{background:#fff}
+  .btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--border)}
+  .hero-meta{
+    display:flex;gap:14px;color:var(--fg-dim);font-size:13px;
+    border-top:1px solid var(--border);padding-top:18px;
+  }
+  .hero-meta b{color:var(--fg);font-weight:700}
+
+  /* shared section header */
+  section{padding:48px 0;position:relative}
+  .kicker{
+    font-size:12px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent);
+    margin-bottom:10px;
+  }
+  h2{
+    font-size:26px;line-height:1.25;letter-spacing:-.02em;
+    margin:0 0 12px;font-weight:800;
+  }
+  .sub{color:var(--fg-mute);font-size:15px;margin:0 0 28px}
+
+  /* questions block */
+  .q-list{display:flex;flex-direction:column;gap:10px}
+  .q{
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:var(--r-lg);
+    padding:18px 18px;
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .q .num{
+    flex:0 0 auto;
+    width:28px;height:28px;border-radius:8px;
+    display:grid;place-items:center;
+    font-size:12px;font-weight:800;
+    color:var(--accent);background:rgba(255,122,89,.12);
+    border:1px solid rgba(255,122,89,.25);
+  }
+  .q p{margin:0;font-size:15.5px;line-height:1.5}
+
+  /* features (1,2,3) */
+  .features{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+  .feat{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .feat::before{
+    content:"";position:absolute;inset:-1px;border-radius:22px;pointer-events:none;
+    background:linear-gradient(135deg,rgba(255,122,89,.18),transparent 40%);
+    mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    padding:1px;
+  }
+  .feat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .feat-num{
+    font-size:12px;font-weight:800;color:var(--accent);
+    padding:5px 10px;border-radius:999px;
+    background:rgba(255,122,89,.12);
+    border:1px solid rgba(255,122,89,.3);
+    letter-spacing:.04em;
+  }
+  .feat h3{margin:0;font-size:20px;letter-spacing:-.01em;font-weight:800}
+  .feat .tagline{color:var(--fg-mute);font-size:14px;margin:6px 0 16px}
+
+  /* chat demo for feature 1 */
+  .chat{
+    background:#0e0e14;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:14px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .bubble{
+    max-width:88%;
+    padding:11px 14px;border-radius:14px;
+    font-size:14px;line-height:1.5;
+  }
+  .bubble.user{
+    align-self:flex-end;
+    background:var(--accent);color:#1a0a04;
+    border-bottom-right-radius:4px;
+    font-weight:500;
+  }
+  .bubble.ai{
+    align-self:flex-start;
+    background:var(--bg-soft);color:var(--fg);
+    border:1px solid var(--border);
+    border-bottom-left-radius:4px;
+  }
+  .bubble.ai b{color:var(--accent-2)}
+  .typing{
+    display:flex;gap:4px;align-items:center;
+    padding:8px 12px;background:var(--bg-soft);border:1px solid var(--border);
+    border-radius:14px;border-bottom-left-radius:4px;
+    align-self:flex-start;
+  }
+  .typing span{width:6px;height:6px;background:var(--fg-dim);border-radius:50%;animation:blink 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.15s}
+  .typing span:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+  /* journal demo (feature 2) */
+  .journal{
+    background:#0e0e14;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:6px;
+  }
+  .j-row{
+    display:flex;gap:12px;padding:12px 12px;
+    border-bottom:1px solid var(--border);
+  }
+  .j-row:last-child{border-bottom:0}
+  .j-label{
+    flex:0 0 92px;
+    font-size:12px;color:var(--fg-dim);font-weight:600;
+  }
+  .j-input{
+    flex:1;font-size:14px;color:var(--fg);line-height:1.5;
+  }
+  .j-input .placeholder{color:var(--fg-dim)}
+  .j-input .filled{color:var(--fg)}
+  .j-tag{
+    display:inline-block;font-size:11px;font-weight:600;
+    padding:2px 7px;border-radius:6px;margin-right:4px;
+    background:rgba(123,232,163,.1);color:var(--ok);
+    border:1px solid rgba(123,232,163,.2);
+  }
+
+  /* routine timeline (feature 3) */
+  .routine{
+    background:#0e0e14;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px;
+  }
+  .r-bar{
+    display:flex;border-radius:10px;overflow:hidden;height:14px;
+    background:var(--bg-soft);margin-bottom:14px;
+  }
+  .r-bar div{height:100%}
+  .r-bar .a{flex:3;background:#ffd166}
+  .r-bar .b{flex:5;background:#ff7a59}
+  .r-bar .c{flex:5;background:#7be8a3}
+  .r-bar .d{flex:2;background:#a78bfa}
+  .r-list{display:flex;flex-direction:column;gap:10px}
+  .r-item{display:flex;gap:12px;align-items:center;font-size:14px}
+  .r-time{
+    width:42px;flex-shrink:0;
+    font-size:12px;font-weight:700;letter-spacing:.02em;
+    color:var(--fg-dim);text-align:right;
+  }
+  .r-dot{width:10px;height:10px;border-radius:50%}
+  .r-item .label{color:var(--fg)}
+  .r-item .desc{color:var(--fg-dim);font-size:12.5px;margin-top:2px}
+  .r-item .col{display:flex;flex-direction:column}
+
+  /* timeline (6 weeks) */
+  .weeks{
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .week{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:16px 18px;
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:14px;
+  }
+  .week .wk{
+    flex:0 0 auto;width:40px;height:40px;border-radius:12px;
+    display:grid;place-items:center;font-weight:800;
+    background:var(--bg-card);color:var(--accent);
+    border:1px solid var(--border);
+    font-size:14px;
+  }
+  .week h4{margin:0 0 4px;font-size:15px;font-weight:700}
+  .week p{margin:0;color:var(--fg-mute);font-size:13.5px}
+
+  /* trust strip */
+  .trust{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+    margin-top:8px;
+  }
+  .stat{
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+  }
+  .stat .big{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .stat .big span{color:var(--accent)}
+  .stat .lbl{font-size:12px;color:var(--fg-dim);margin-top:4px}
+
+  /* pricing */
+  .price-card{
+    background:linear-gradient(180deg, rgba(255,122,89,.08), transparent 50%);
+    border:1px solid var(--border);
+    border-radius:22px;padding:24px;
+  }
+  .price-tag{
+    display:inline-block;font-size:12px;font-weight:700;
+    color:var(--accent);background:rgba(255,122,89,.1);
+    padding:5px 11px;border-radius:999px;margin-bottom:10px;
+    letter-spacing:.04em;
+  }
+  .price{
+    font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1;
+    margin:8px 0;
+  }
+  .price .strike{text-decoration:line-through;color:var(--fg-dim);font-size:20px;font-weight:600;margin-right:8px}
+  .price .pmo{font-size:14px;color:var(--fg-mute);font-weight:500;margin-left:4px}
+  .price-list{margin:18px 0 22px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .price-list li{font-size:14.5px;display:flex;gap:10px;align-items:flex-start;color:var(--fg)}
+  .price-list li::before{
+    content:"";flex:0 0 auto;width:18px;height:18px;border-radius:50%;
+    background:rgba(123,232,163,.15);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237be8a3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>");
+    background-repeat:no-repeat;background-position:center;
+    margin-top:2px;
+    border:1px solid rgba(123,232,163,.3);
+  }
+
+  /* form */
+  .form{
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:18px;padding:20px;
+  }
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:13px;color:var(--fg-mute);font-weight:600}
+  .field input, .field select, .field textarea{
+    background:#0e0e14;
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:var(--fg);
+    padding:14px 14px;font-size:15px;
+    font-family:inherit;
+    outline:none;
+    transition:border .15s ease, background .15s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--accent);
+    background:#11111a;
+  }
+  .field .hint{font-size:12px;color:var(--fg-dim);margin-top:2px}
+  .form .btn{width:100%;margin-top:6px}
+  .form-note{font-size:12px;color:var(--fg-dim);text-align:center;margin-top:12px}
+
+  /* faq */
+  details{
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-bottom:10px;
+  }
+  details + details{margin-top:0}
+  summary{
+    cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-size:15px;font-weight:600;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--fg-dim);font-size:22px;font-weight:300;transition:transform .2s}
+  details[open] summary::after{content:"−"}
+  details p{margin:12px 0 0;color:var(--fg-mute);font-size:14px;line-height:1.6}
+
+  /* circle */
+  .circle{
+    background:radial-gradient(120% 70% at 50% 0%, rgba(255,122,89,.12), transparent 60%), var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:22px;padding:24px;text-align:center;
+  }
+  .avatars{display:flex;justify-content:center;margin:14px 0 18px}
+  .avatars .a{
+    width:42px;height:42px;border-radius:50%;
+    background:linear-gradient(135deg,#ff7a59,#ffd166);
+    border:3px solid var(--bg-soft);
+    margin-left:-10px;display:grid;place-items:center;
+    color:#1a0a04;font-weight:800;font-size:14px;
+  }
+  .avatars .a:first-child{margin-left:0}
+  .avatars .a:nth-child(2){background:linear-gradient(135deg,#7be8a3,#3ec479)}
+  .avatars .a:nth-child(3){background:linear-gradient(135deg,#a78bfa,#7b5cf6)}
+  .avatars .a:nth-child(4){background:linear-gradient(135deg,#ffd166,#ff7a59)}
+  .avatars .a:nth-child(5){background:linear-gradient(135deg,#60a5fa,#a78bfa)}
+
+  /* footer */
+  footer{
+    border-top:1px solid var(--border);
+    padding:32px 0 44px;color:var(--fg-dim);font-size:13px;
+    text-align:center;
+  }
+  footer .links{display:flex;justify-content:center;gap:18px;margin-bottom:14px}
+
+  /* sticky cta on mobile */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg, transparent, rgba(11,11,15,.92) 30%);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    display:none;
+  }
+  .sticky-cta .btn{width:100%}
+  @media (max-width:560px){
+    .sticky-cta{display:block}
+    body{padding-bottom:90px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot"></span> My Next Chapter</div>
+    <a href="#apply" class="cta-sm">신청하기</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">● 6주 코호트 · 정원 8명</span>
+      <h1>AI와 함께<br/><span>나의 다음 일</span>을<br/>시작합니다.</h1>
+      <p class="lead">미국에 사는 한인 엄마를 위한<br/>6주 AI 창업 실행 프로그램. 하루 15분, 내 경험을 첫 오퍼로 바꿉니다.</p>
+
+      <div class="hero-cta">
+        <a href="#apply" class="btn btn-primary">무료 AI 창업 진단 받기 →</a>
+        <a href="#how" class="btn btn-ghost">어떻게 진행되나요?</a>
+      </div>
+
+      <div class="hero-meta">
+        <div><b>6주</b> · 매일 15분</div>
+        <div><b>8명</b> · 한국어 진행</div>
+        <div><b>$0</b> · 첫 진단 무료</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section>
+    <div class="wrap">
+      <div class="kicker">왜 지금</div>
+      <h2>다시 시작하고 싶은데,<br/>혼자서는 어디부터?</h2>
+      <p class="sub">아이를 키우며 멈춰 있던 커리어. AI를 배웠지만 내 일로 연결되지 않는 답답함.</p>
+      <div class="q-list">
+        <div class="q"><div class="num">Q1</div><p>"내가 다시 돈을 벌 수 있을까?"</p></div>
+        <div class="q"><div class="num">Q2</div><p>"내 경험이 정말 가치가 있을까?"</p></div>
+        <div class="q"><div class="num">Q3</div><p>"AI를 배웠는데… 어디에 써야 할지 모르겠다."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES (1,2,3) -->
+  <section id="how">
+    <div class="wrap">
+      <div class="kicker">3가지 핵심 기능</div>
+      <h2>혼자가 아니게,<br/>멈추지 않게.</h2>
+      <p class="sub">매일 짧게, 6주 동안 — AI 코치가 당신의 경험을 첫 오퍼로 바꿉니다.</p>
+
+      <div class="features">
+
+        <!-- Feature 1 -->
+        <article class="feat">
+          <div class="feat-head">
+            <span class="feat-num">FEATURE 01</span>
+          </div>
+          <h3>AI Life-to-Business Coach</h3>
+          <p class="tagline">"내 인생을 사업으로 번역해주는 AI"</p>
+
+          <div class="chat" aria-label="AI 코치 대화 예시">
+            <div class="bubble user">저는 미국에서 아이 둘 키웠고, 한국에서 교사였어요. 주변 엄마들 입시 상담을 자주 해줘요.</div>
+            <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="bubble ai">
+              당신의 첫 오퍼는<br/>
+              <b>"미국 중학교 입학을 앞둔 한인 부모를 위한 1:1 학교 적응 컨설팅"</b>이 될 수 있어요.<br/><br/>
+              · 첫 테스트 가격: <b>$49–$99</b><br/>
+              · 첫 고객 후보: 한국학교, 카카오톡 학부모 그룹, 지역 교회 엄마 모임<br/>
+              · 다음 액션: 15분 안에 카톡 한 명에게 메시지 보내기
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="feat">
+          <div class="feat-head">
+            <span class="feat-num">FEATURE 02</span>
+          </div>
+          <h3>Mom Founder Journal</h3>
+          <p class="tagline">"하루 5줄, 내 창업의 척추가 되는 노트"</p>
+
+          <div class="journal" aria-label="파운더 노트 예시">
+            <div class="j-row">
+              <div class="j-label">오늘 한 일</div>
+              <div class="j-input"><span class="filled">학부모 단톡방에 컨설팅 소개 글 올림</span></div>
+            </div>
+            <div class="j-row">
+              <div class="j-label">오늘 배운 것</div>
+              <div class="j-input"><span class="filled">"입학 한 달 전이 골든타임"이라는 피드백</span></div>
+            </div>
+            <div class="j-row">
+              <div class="j-label">고객의 말</div>
+              <div class="j-input"><span class="filled">"우리 애 영어가 부족해서 너무 걱정돼요"</span></div>
+            </div>
+            <div class="j-row">
+              <div class="j-label">감정</div>
+              <div class="j-input">
+                <span class="j-tag">설렘</span><span class="j-tag">약간 불안</span>
+              </div>
+            </div>
+            <div class="j-row">
+              <div class="j-label">내일 15분</div>
+              <div class="j-input"><span class="filled">관심 보인 분께 1:1 무료 상담 제안 DM</span></div>
+            </div>
+          </div>
+          <p class="tagline" style="margin-top:14px">노트가 쌓일수록 AI 코치가 더 정확하게 나를 압니다. <b style="color:var(--accent-2)">갈아탈 수 없는 이유</b>가 됩니다.</p>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="feat">
+          <div class="feat-head">
+            <span class="feat-num">FEATURE 03</span>
+          </div>
+          <h3>15-Minute Daily Routine</h3>
+          <p class="tagline">"하루 15분이면, 6주 뒤엔 첫 고객"</p>
+
+          <div class="routine" aria-label="15분 루틴">
+            <div class="r-bar" aria-hidden="true">
+              <div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div>
+            </div>
+            <div class="r-list">
+              <div class="r-item">
+                <div class="r-time">3분</div>
+                <span class="r-dot" style="background:#ffd166"></span>
+                <div class="col"><span class="label">오늘 상태 체크</span><span class="desc">AI가 먼저 묻습니다 — 자신감/불안/막힘</span></div>
+              </div>
+              <div class="r-item">
+                <div class="r-time">5분</div>
+                <span class="r-dot" style="background:#ff7a59"></span>
+                <div class="col"><span class="label">오늘의 1개 액션 정하기</span><span class="desc">15분 안에 끝낼 수 있는 작은 행동</span></div>
+              </div>
+              <div class="r-item">
+                <div class="r-time">5분</div>
+                <span class="r-dot" style="background:#7be8a3"></span>
+                <div class="col"><span class="label">실행</span><span class="desc">고객 한 명에게 DM, 콘텐츠 한 줄, 가격 한 번 테스트</span></div>
+              </div>
+              <div class="r-item">
+                <div class="r-time">2분</div>
+                <span class="r-dot" style="background:#a78bfa"></span>
+                <div class="col"><span class="label">노트 남기기</span><span class="desc">한 일·배운 것·내일 액션</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="tagline" style="margin-top:14px">2일 멈추면? 휴먼 코치가 먼저 카톡으로 안부를 묻습니다.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 WEEKS TIMELINE -->
+  <section>
+    <div class="wrap">
+      <div class="kicker">6주 여정</div>
+      <h2>6주 뒤,<br/>당신은 첫 고객 후보에게<br/>제안을 보냈습니다.</h2>
+      <p class="sub">크게 시작하지 않아도 됩니다. 매일 15분, 작게.</p>
+
+      <div class="weeks">
+        <div class="week"><div class="wk">W1</div><div><h4>Self Discovery</h4><p>내 경험·역량·관심사를 AI로 분석. 첫 오퍼 후보 3개 도출.</p></div></div>
+        <div class="week"><div class="wk">W2</div><div><h4>Offer Design</h4><p>오퍼 1개 픽 → 가격·약속·대상 정의. 한 줄 소개문 완성.</p></div></div>
+        <div class="week"><div class="wk">W3</div><div><h4>First 5 Customers</h4><p>고객 후보 5명 리스트업 + 첫 DM/카톡 메시지 발송.</p></div></div>
+        <div class="week"><div class="wk">W4</div><div><h4>Voice of Customer</h4><p>1:1 무료 상담 2건 → 진짜 문제·언어 캡처.</p></div></div>
+        <div class="week"><div class="wk">W5</div><div><h4>First Paid Offer</h4><p>유료 오퍼 런칭 — 첫 결제 시도.</p></div></div>
+        <div class="week"><div class="wk">W6</div><div><h4>Story → Asset</h4><p>6주 노트를 블로그·뉴스레터·온라인 클래스 초안으로 변환.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST / DATA -->
+  <section>
+    <div class="wrap">
+      <div class="kicker">왜 한인 엄마인가</div>
+      <h2>이미 준비된 시장.<br/>비어 있는 인프라.</h2>
+      <p class="sub">한인 이민자 커뮤니티는 사업 성향과 신뢰 네트워크가 강합니다. 단지 시작 도구가 없을 뿐.</p>
+
+      <div class="trust">
+        <div class="stat"><div class="big"><span>92</span>/1,000</div><div class="lbl">한인 미국인 사업 소유율 (전체 이민자 평균 대비 매우 높음)</div></div>
+        <div class="stat"><div class="big"><span>85</span>%</div><div class="lbl">한인 미국인이 매일 KakaoTalk 사용 — 신뢰 기반 확산 채널</div></div>
+        <div class="stat"><div class="big"><span>60</span>%</div><div class="lbl">한국계 25세 이상 학사 이상 학위 보유 — 전문성 자산</div></div>
+        <div class="stat"><div class="big"><span>82</span>%</div><div class="lbl">한인 이민자 미국 거주 10년+ — 안정된 생활 기반</div></div>
+      </div>
+      <p class="sub" style="margin-top:18px;font-size:12.5px">출처: Pew Research Center, Immigration Research Initiative, Kakao Corp (2024–2026).</p>
+    </div>
+  </section>
+
+  <!-- CIRCLE -->
+  <section>
+    <div class="wrap">
+      <div class="circle">
+        <div class="kicker">Founder Circle</div>
+        <h2 style="font-size:22px">혼자가 아닙니다.<br/>5–8명의 비슷한 엄마와 함께.</h2>
+        <div class="avatars" aria-hidden="true">
+          <div class="a">민</div><div class="a">수</div><div class="a">지</div><div class="a">은</div><div class="a">현</div>
+        </div>
+        <p class="sub" style="margin-bottom:0">주 1회 그룹 체크인 + 휴먼 코치 + AI 코치. <br/>막히면 사람이 함께 풉니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section>
+    <div class="wrap">
+      <div class="kicker">가격</div>
+      <h2>첫 코호트<br/>얼리버드 가격</h2>
+      <p class="sub">정원 8명. 마감 시 다음 코호트는 2026년 9월에 시작합니다.</p>
+
+      <div class="price-card">
+        <span class="price-tag">★ EARLY BIRD · 6/30까지</span>
+        <div class="price"><span class="strike">$499</span>$299<span class="pmo"> / 6주</span></div>
+        <ul class="price-list">
+          <li>매일 AI 창업 코치 (한국어)</li>
+          <li>파운더 노트 + 주간 AI 리포트</li>
+          <li>오퍼 빌더 + 첫 고객 메시지 템플릿</li>
+          <li>5–8명 Founder Circle (주 1회)</li>
+          <li>휴먼 코치 1:1 30분 세션 × 2회</li>
+          <li>6주 완주 시 다음 코호트 50% 할인</li>
+        </ul>
+        <a href="#apply" class="btn btn-primary">무료 진단 후 결정하기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY FORM -->
+  <section id="apply">
+    <div class="wrap">
+      <div class="kicker">신청</div>
+      <h2>먼저, 무료 AI 창업 진단부터.</h2>
+      <p class="sub">3분 안에 끝나는 짧은 진단 후, 카톡으로 첫 오퍼 후보 리포트를 보내드립니다.</p>
+
+      <form class="form" onsubmit="event.preventDefault(); this.querySelector('.btn').textContent='접수 완료 — 24시간 안에 카톡 드릴게요 ✓'; this.querySelector('.btn').setAttribute('disabled','');">
+        <div class="field">
+          <label for="name">이름 (한글)</label>
+          <input id="name" type="text" placeholder="예: 김민주" required />
+        </div>
+        <div class="field">
+          <label for="email">이메일</label>
+          <input id="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="kakao">카카오톡 ID <span style="color:var(--fg-dim);font-weight:400">(선택)</span></label>
+          <input id="kakao" type="text" placeholder="더 빠른 안내를 받고 싶다면" />
+        </div>
+        <div class="field">
+          <label for="city">거주 지역</label>
+          <input id="city" type="text" placeholder="예: Bellevue, WA / Los Angeles, CA" />
+        </div>
+        <div class="field">
+          <label for="exp">내가 가진 경험 / 관심사 한 줄</label>
+          <textarea id="exp" rows="3" placeholder="예: 한국에서 교사였고, 미국에서 두 아이 키우는 중. 주변 엄마들 입시 상담을 자주 함."></textarea>
+          <span class="hint">AI 진단의 입력값이 됩니다. 자세할수록 좋아요.</span>
+        </div>
+        <button type="submit" class="btn btn-primary">무료 진단 신청하기 →</button>
+        <p class="form-note">제출 = 정보 활용 동의 · 개인 정보는 진단 용도 외 사용하지 않습니다.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="kicker">자주 묻는 질문</div>
+      <h2>궁금한 점</h2>
+
+      <details>
+        <summary>창업이 너무 거창하게 느껴져요.</summary>
+        <p>"창업"이라는 단어 대신 "작은 비즈니스", "나의 일 만들기"로 시작합니다. 6주 목표는 <b>거대한 사업이 아니라 첫 1명의 고객</b>입니다.</p>
+      </details>
+      <details>
+        <summary>AI를 잘 못 다뤄도 괜찮나요?</summary>
+        <p>괜찮습니다. AI 코치가 한국어로 먼저 묻고, 답만 하시면 됩니다. 별도의 프롬프트 학습이 필요 없습니다.</p>
+      </details>
+      <details>
+        <summary>아이 돌보느라 시간이 정말 없어요.</summary>
+        <p>매일 15분이면 됩니다. 못 한 날엔 휴먼 코치가 카톡으로 짧게 챙겨드립니다. 멈춰도 다시 시작할 수 있게 설계되었습니다.</p>
+      </details>
+      <details>
+        <summary>이미 작은 비즈니스를 하고 있는데도 도움이 될까요?</summary>
+        <p>네. Expert Mom / Small Business Mom 그룹이 별도로 운영됩니다. AI로 마케팅·콘텐츠·가격을 다시 설계합니다.</p>
+      </details>
+      <details>
+        <summary>환불 정책은요?</summary>
+        <p>1주차 종료 시점까지 100% 환불 가능합니다. 맞지 않으면 부담 없이 그만두실 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="#apply">신청</a>
+      <a href="#how">기능</a>
+      <a href="mailto:hello@mynextchapter.ai">문의</a>
+    </div>
+    <div>© 2026 My Next Chapter AI · 서울 / 시애틀</div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <div class="wrap">
+    <a href="#apply" class="btn btn-primary">무료 AI 창업 진단 받기 →</a>
+  </div>
+</div>
+
+</body>
+</html>
